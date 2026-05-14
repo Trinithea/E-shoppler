@@ -1,0 +1,21 @@
+<form id="form-filter" method="GET" action="">
+        <select name="category">
+            <option value="none">Všechny kategorie</option>
+            <?php
+            $cat_res = $conn->query("SELECT * FROM Categories");
+            while($cat = $cat_res->fetch_assoc()) {
+                echo "<option value={$cat['CategoryID']}>{$cat['Name']}</option>";
+            }
+            ?>
+        </select>        
+
+        <select name="sort">
+            <option value="none">Základní řazení</option>
+            <option value="price_asc">Od nejlevnějšího</option>
+            <option value="price_desc">Od nejdražšího</option>
+        </select>
+
+        <div><input type="checkbox" name="skladem"><label for="skladem">Pouze položky, které jsou skladem</label></div>
+
+        <button type="submit">Aplikovat</button>
+    </form>
